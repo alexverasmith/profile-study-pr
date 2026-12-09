@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dating Profile Writing Study</title>
+<meta name="claude:search" content="A short anonymous research survey about how dating profile writing feels. A participant reads three made-up text-only profiles, rates how real each one feels, sees one again with a label about AI, and answers a few closing questions. Takes about 8 to 10 minutes. Also called a profile rating study or UX research survey.">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--muted:#6b7280;--accent:#2f6f6b;--accent-ink:#fff;--line:#e5e1da;--soft:#eef4f3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191c;--card:#202327;--ink:#eceff1;--muted:#9aa3ab;--accent:#6cc1b9;--accent-ink:#0f1a19;--line:#33383d;--soft:#1d2a29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<style>
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.plabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.answer{font-size:1.25rem;line-height:1.4;margin:0}
+.banner{background:var(--soft);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;text-align:center;font-weight:600;margin-bottom:12px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;padding:12px 16px;margin-top:16px;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.f{display:block;margin:14px 0 4px;font-weight:600}
+select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px}
+textarea{min-height:88px;resize:vertical}
+.q{margin:20px 0}.q p{margin:0 0 8px;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.scale button,.choices button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:600}
+.scale button[aria-checked=true],.choices button[aria-checked=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:4px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.progress{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-bottom:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.warn{background:#fff4e5;color:#5c3b00;border-radius:10px;padding:8px 12px;font-size:.85rem;margin:8px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem}
+</style>
+
+<script>
+"use strict";
+/* =====================  SETTINGS: edit these four lines  ===================== */
+const CONFIG={
+ ENDPOINT:"https://script.google.com/macros/s/AKfycbxM1o8NLJnu_cb-zUFUullJPZT_Rw9ezwrnlxHFq93sRgNBQK9GlaxqW_OjG9SRzxho/exec",          // your Google Apps Script Web app URL (ends in /exec). Leave empty for preview mode.
+ CONTACT:"yewow4@gmail.com",   // shown on the consent page
+ COMPLETION_URL:"",    // optional: a "return to the platform" link (e.g. a Prolific completion URL)
+ COMPLETION_CODE:""    // optional: a code shown on the last page
+};
+/* ===========================================================================
+   PROFILE TEXT. A = plain wording. B = coached (A revised by hand after AI
+   feedback). C = written by AI from a fact sheet. Replace B and C with your
+   real AI output before you publish.
+   =========================================================================== */
+const PROFILES={
+ Sam:{age:23,prompts:["Typical Sunday","I'm weirdly attracted to","Dating me is like"],v:{
+  A:["Beach in the morning, groceries, then cooking too much food.","People who are good with animals.","A good time, but I'm bad at parallel parking."],
+  B:["Early beach walk hunting for sea glass, a market run, then cooking way too much arroz con pollo for one person.","People who talk to dogs like coworkers. Bonus points if they say good morning to a pigeon.","Parallel parking. It takes a few tries and a lot of commentary, and I'll still be proud when it works."],
+  C:["My ideal Sunday starts with a sunrise beach walk, followed by a visit to the farmers market and an afternoon of cooking something delicious to share with friends.","I'm weirdly attracted to people who are kind to animals and have a genuine passion for the natural world.","Dating me is like exploring a coral reef: full of surprises, color and hidden depth, and best enjoyed with curiosity."]}},
+ Jordan:{age:21,prompts:["The way to win me over","My most useless skill","Biggest risk I've taken"],v:{
+  A:["Be funny and bring snacks.","I can fold a fitted sheet.","Karaoke in front of my soccer team."],
+  B:["Be funny, and show up with the good plantain chips, not the sad ones.","I can fold a fitted sheet perfectly, and I'll do it for you for free, once.","Singing \"Total Eclipse of the Heart\" at karaoke in front of my whole soccer team, with zero warm-up."],
+  C:["The way to win me over is with a great sense of humor, genuine kindness and a shared love of good food.","I can fold a fitted sheet flawlessly, a rare talent that shows my commitment to detail and organization.","The biggest risk I've taken was stepping out of my comfort zone at karaoke night, which taught me the value of embracing vulnerability."]}},
+ Riley:{age:25,prompts:["Green flags I look for","I go crazy for","My simple pleasures"],v:{
+  A:["Someone who's easy to talk to and kind to waiters.","Thrift stores and board games.","Fixing bikes."],
+  B:["Someone kind to the waiter who also doesn't mind when I stop mid-ride to look at a weird mural.","Thrift store finds under five dollars and winning at Catan, usually in that order.","The click of a freshly tuned chain, then the first ride on it."],
+  C:["Green flags I look for include kindness, strong communication and respect for everyone, especially people in the service industry.","I go crazy for hunting hidden treasures in thrift stores and the friendly competition of a good board game night.","One of my simple pleasures is the satisfaction of fixing something with my own hands and seeing it work perfectly."]}}
+};
+const ROT={1:[["Sam","A"],["Jordan","B"],["Riley","C"]],2:[["Jordan","C"],["Riley","A"],["Sam","B"]],3:[["Riley","B"],["Sam","C"],["Jordan","A"]]};
+const LABELS=["Written without AI","Wording coached by AI"];
+const NAMES=["Sam","Jordan","Riley"];
+const LADDER=["Level 1: AI points out what is generic, and I rewrite it","Level 2: AI suggests ideas, and I write in my own words","Level 3: AI writes a draft, and I edit it","Level 4: AI writes it, and I post it","I would not use AI for a profile at all"];
+
+/* ---------- helpers ---------- */
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const sid=(crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).slice(0,18);
+const PREVIEW=!CONFIG.ENDPOINT;
+const sent=[];           // everything sent, for preview mode
+const pending=[];        // in-flight sends
+let A=null;              // assignment {group,label,dprof,source}
+let D={};                // demographics
+let idx=0, t0=0, cur={}, ratings=[];
+
+function send(obj){
+ obj.sid=sid;sent.push(obj);
+ if(PREVIEW)return Promise.resolve(true);
+ const p=(async()=>{
+  for(let i=0;i<2;i++){
+   try{await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)});return true}
+   catch(e){await new Promise(r=>setTimeout(r,800))}
+  }
+  return false;
+ })();
+ pending.push(p);return p;
+}
+async function assign(){
+ const local=()=>({group:rnd([1,2,3]),label:rnd(LABELS),dprof:rnd(NAMES),source:"local"});
+ if(PREVIEW)return local();
+ try{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);
+  const r=await fetch(CONFIG.ENDPOINT+"?action=assign&sid="+encodeURIComponent(sid),{signal:c.signal});
+  clearTimeout(t);const j=await r.json();
+  if([1,2,3].includes(Number(j.group))&&LABELS.includes(j.label)&&NAMES.includes(j.dprof))return {group:Number(j.group),label:j.label,dprof:j.dprof,source:"server"};
+ }catch(e){}
+ return local();
+}
+function show(html,step){
+ const pct=step?Math.round(step/7*100):0;
+ app.innerHTML=(PREVIEW?`<div class="warn">Preview mode: no data is being saved or sent.</div>`:"")+(step?`<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>`:"")+html;
+ window.scrollTo(0,0);
+}
+function scale(q,text,lo,hi){
+ return `<div class="q"><p id="l-${q}">${esc(text)}</p><div class="scale" role="radiogroup" aria-labelledby="l-${q}">${[1,2,3,4,5,6,7].map(n=>`<button type="button" role="radio" aria-checked="false" data-q="${q}" data-v="${n}">${n}</button>`).join("")}</div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div></div>`;
+}
+function profileHTML(name,ver,label){
+ const p=PROFILES[name],t=p.v[ver];
+ return (label?`<div class="banner">${esc(label)}</div>`:"")+`<h1>${esc(name)}, ${p.age}</h1><p class="muted small">Made-up profile</p>`+
+  p.prompts.map((pr,i)=>`<div class="card"><p class="plabel">${esc(pr)}</p><p class="answer">${esc(t[i])}</p></div>`).join("");
+}
+
+/* ---------- screens ---------- */
+function consent(){
+ show(`<h1>Dating Profile Writing Study</h1><p class="muted">An independent student research project. It is not run by or connected to any dating app.</p>
+ <div class="card"><p><b>What you will do:</b> read three made-up dating profiles (text only, no photos), rate each one, then answer a few short questions. It takes about 8 to 10 minutes.</p>
+ <p><b>Privacy:</b> the study is anonymous. We do not ask for your name, email or any account. Please do not type anything that identifies you.</p>
+ <p><b>Your choice:</b> taking part is voluntary. You can stop at any time by closing the page. Answers are used only for this research, and only overall results will be shared.</p>
+ <p><b>Questions:</b> ${esc(CONFIG.CONTACT)}</p></div>
+ <div class="chk"><input type="checkbox" id="c18"><label for="c18">I am 18 or older.</label></div>
+ <div class="chk"><input type="checkbox" id="cok"><label for="cok">I have read this and I agree to take part.</label></div>
+ <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+ <button class="btn" id="go" disabled>Start</button>`);
+ const sync=()=>{document.getElementById("go").disabled=!(document.getElementById("c18").checked&&document.getElementById("cok").checked)};
+ document.getElementById("c18").onchange=sync;document.getElementById("cok").onchange=sync;
+ document.getElementById("go").onclick=async()=>{
+  if(document.getElementById("website").value)return;
+  document.getElementById("go").disabled=true;
+  if(!A)A=await assign();
+  about();
+ };
+ assign().then(a=>{A=a});   // start in the background so the next screen is instant
+}
+function about(){
+ const opt=(arr)=>`<option value="">Choose…</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join("");
+ show(`<h1>About you</h1><p class="muted">Used only to describe who took part.</p>
+ <label class="f" for="age">Age range</label><select id="age">${opt(["18-20","21-24","25-29","30 or older","Prefer not to say"])}</select>
+ <label class="f" for="gen">Gender (optional)</label><select id="gen">${opt(["Woman","Man","Non-binary","Another description","Prefer not to say"])}</select>
+ <label class="f" for="int">Who you would be open to dating (optional)</label><select id="int">${opt(["Men","Women","Men and women","Anyone","Prefer not to say"])}</select>
+ <label class="f" for="app">Have you used a dating app?</label><select id="app">${opt(["I use one now","I have used one in the past","Never"])}</select>
+ <button class="btn" id="next" disabled>Continue</button>`,1);
+ const chk=()=>{document.getElementById("next").disabled=!(document.getElementById("age").value&&document.getElementById("app").value)};
+ ["age","app"].forEach(i=>document.getElementById(i).onchange=chk);
+ document.getElementById("next").onclick=()=>{
+  D={age:document.getElementById("age").value,gender:document.getElementById("gen").value,interest:document.getElementById("int").value,appUse:document.getElementById("app").value};
+  send({type:"demo",...D});howTo();
+ };
+}
+function howTo(){
+ show(`<h1>Before the profiles</h1><div class="card"><p>You will read three made-up dating profiles, one at a time.</p>
+ <p>For each one, answer as you would if you came across it on a dating app. <b>Imagine this is someone you would be open to dating.</b></p>
+ <p>There are no right or wrong answers. Go with your first impression.</p></div><button class="btn" id="go">Show the first profile</button>`,2);
+ document.getElementById("go").onclick=()=>{idx=0;showProfile()};
+}
+function showProfile(){
+ const [name,ver]=ROT[A.group][idx];t0=Date.now();
+ show(`<p class="progress">Profile ${idx+1} of 3</p>${profileHTML(name,ver)}<button class="btn" id="rate">Rate this profile</button>`,3);
+ document.getElementById("rate").onclick=rate1;
+}
+function rate1(){
+ cur={};
+ const secs=Math.round((Date.now()-t0)/1000);cur.secs=secs;
+ show(`<p class="progress">Profile ${idx+1} of 3 · ${esc(ROT[A.group][idx][0])}</p><h2>Your first impression</h2>
+ ${scale("q1","This feels like a real person.","Not at all","Completely")}
+ ${scale("q2","I get a sense of their personality.","Not at all","Completely")}
+ ${scale("q3","I would want to message them.","Not at all","Definitely")}
+ ${scale("q4","This sounds like how they would actually talk.","Not at all","Completely")}
+ <button class="btn" id="next" disabled>Next</button>`,3);
+ document.getElementById("next").onclick=rate2;
+}
+function rate2(){
+ cur={q1:cur.q1,q2:cur.q2,q3:cur.q3,q4:cur.q4,secs:cur.secs};
+ show(`<p class="progress">Profile ${idx+1} of 3 · ${esc(ROT[A.group][idx][0])}</p><h2>A few more questions</h2>
+ <div class="q"><p id="l-g">Do you think AI helped write this?</p><div class="choices" role="radiogroup" aria-labelledby="l-g">${["Yes","No","Not sure"].map(v=>`<button type="button" role="radio" aria-checked="false" data-g="${v}">${v}</button>`).join("")}</div></div>
+ <div id="surewrap" hidden>${scale("sure","How sure are you?","Just guessing","Certain")}</div>
+ <div class="q"><p><label for="why">What made it feel real, or feel off? Point to the words if you can. (optional)</label></p><textarea id="why" maxlength="1000"></textarea></div>
+ <button class="btn" id="next" disabled>${idx<2?"Next profile":"Continue"}</button>`,3);
+ document.getElementById("next").onclick=()=>{
+  const [name,ver]=ROT[A.group][idx];
+  const r={type:"rating",group:A.group,position:idx+1,profile:name,version:ver,q1:cur.q1,q2:cur.q2,q3:cur.q3,q4:cur.q4,aiGuess:cur.g,sure:cur.g==="No"?"":cur.sure,reason:document.getElementById("why").value.trim(),seconds:cur.secs};
+  ratings.push(r);send(r);
+  if(idx<2){idx++;showProfile()}else disclosure();
+ };
+}
+function disclosure(){
+ cur={};
+ const q=ROT[A.group].find(x=>x[0]===A.dprof)||ROT[A.group][0];
+ A.dprof=q[0];A.dver=q[1];
+ show(`<h1>One more look</h1><p class="muted">Here is one of the profiles again.</p>${profileHTML(q[0],q[1],A.label)}
+ ${scale("q3b","I would want to message them.","Not at all","Definitely")}
+ <div class="q"><p><label for="chg">Did the label change anything for you? What? (optional)</label></p><textarea id="chg" maxlength="1000"></textarea></div>
+ <button class="btn" id="next" disabled>Continue</button>`,5);
+ document.getElementById("next").onclick=()=>{
+  const before=ratings.find(r=>r.profile===A.dprof);
+  send({type:"disclosure",group:A.group,profile:A.dprof,version:A.dver,label:A.label,q3Before:before?before.q3:"",q3After:cur.q3b,comment:document.getElementById("chg").value.trim()});
+  closing();
+ };
+}
+function closing(){
+ const opts=`<option value="">Choose…</option>`+LADDER.map(x=>`<option>${esc(x)}</option>`).join("");
+ show(`<h1>Last questions</h1>
+ <label class="f" for="u">Have you ever used AI to help with a dating profile or message?</label><select id="u"><option value="">Choose…</option><option>Yes</option><option>No</option><option>Not sure</option></select>
+ <label class="f" for="ls">For your own profile, what is the most help from AI you would be comfortable with?</label><select id="ls">${opts}</select>
+ <label class="f" for="lm">If a match used AI on their profile, what is the most help from AI you would be comfortable with them using?</label><select id="lm">${opts}</select>
+ <label class="f" for="nd">What would an app need to show or do for AI help to feel okay to you? (optional)</label><textarea id="nd" maxlength="1000"></textarea>
+ <button class="btn" id="fin" disabled>Finish</button>`,6);
+ const chk=()=>{document.getElementById("fin").disabled=!(document.getElementById("u").value&&document.getElementById("ls").value&&document.getElementById("lm").value)};
+ ["u","ls","lm"].forEach(i=>document.getElementById(i).onchange=chk);
+ document.getElementById("fin").onclick=async()=>{
+  const b=document.getElementById("fin");b.disabled=true;b.textContent="Saving…";
+  send({type:"closing",usedAI:document.getElementById("u").value,lineSelf:document.getElementById("ls").value,lineMatch:document.getElementById("lm").value,need:document.getElementById("nd").value.trim()});
+  const ok=(await Promise.all(pending)).every(Boolean);
+  if(ok)thanks();else{b.disabled=false;b.textContent="Try saving again";}
+ };
+}
+function thanks(){
+ const code=CONFIG.COMPLETION_CODE?`<p>Your completion code: <b>${esc(CONFIG.COMPLETION_CODE)}</b></p>`:"";
+ const link=CONFIG.COMPLETION_URL&&/^https:\/\//.test(CONFIG.COMPLETION_URL)?`<a class="btn" href="${esc(CONFIG.COMPLETION_URL)}" rel="noopener">Return to the platform</a>`:"";
+ show(`<h1>Thank you</h1><div class="card"><p>You helped with a student research project. Here is what was going on:</p>
+ <p>All three profiles were made up. Some had wording that was written plainly, some were coached by AI feedback, and some were written by AI. The label you saw in the second-to-last step was assigned at random, and the wording underneath was exactly the same either way.</p>
+ <p>You can close this page now. Questions: ${esc(CONFIG.CONTACT)}</p>${code}</div>${link}
+ ${PREVIEW?`<details class="card"><summary>Preview: what would have been sent</summary><pre>${esc(JSON.stringify({assignment:A,sent},null,1))}</pre></details>`:""}`,7);
+}
+
+/* ---------- input handling ---------- */
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.q){cur[b.dataset.q]=+b.dataset.v}
+ else if(b.dataset.g){cur.g=b.dataset.g;const w=document.getElementById("surewrap");if(w)w.hidden=(cur.g==="No")}
+ else return;
+ b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"));
+ const next=document.getElementById("next");if(!next)return;
+ if(document.getElementById("surewrap"))next.disabled=!(cur.g&&(cur.g==="No"||cur.sure));
+ else if(cur.q3b!==undefined||document.getElementById("l-q3b"))next.disabled=!cur.q3b;
+ else next.disabled=!(cur.q1&&cur.q2&&cur.q3&&cur.q4);
+});
+consent();
+</script>
+</body>
+</html>
