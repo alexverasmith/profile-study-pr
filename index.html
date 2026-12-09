@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dating Profile Writing Study</title>
-<meta name="claude:search" content="A short anonymous research survey about how dating profile writing feels. A participant reads three made-up text-only profiles, rates how real each one feels, sees one again with a label about AI, and answers a few closing questions. Takes about 3 to 5 minutes. Also called a profile rating study or UX research survey.">
+<meta name="claude:search" content="A short anonymous research survey about how dating profile writing feels. A participant reads three made-up text-only profiles, rates how real each one feels, sees one again with a label about AI, and answers a few closing questions. Takes about 8 to 10 minutes. Also called a profile rating study or UX research survey.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -36,7 +36,7 @@ h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.15rem;margin:0
 .phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .num{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
 .pcard .plabel{margin:0;font-weight:800;letter-spacing:.11em}
-.pcard .answer{font-size:1.3rem;font-weight:500;line-height:1.4}
+.pcard .answer{font-size:1.3rem;font-weight:500;line-height:1.4;white-space:pre-line}
 .banner{background:var(--soft);border:1px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:700;margin-bottom:12px;font-size:.92rem}
 button,select,input,textarea{font:inherit;color:inherit}
 .btn{display:block;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;padding:12px 16px;margin-top:16px;text-align:center;text-decoration:none}
@@ -64,10 +64,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem}
 "use strict";
 /* =====================  SETTINGS: edit these four lines  ===================== */
 const CONFIG={
- ENDPOINT:"https://script.google.com/macros/s/AKfycbxzzJUb8nar9jwGxiigwtlZHcpmoK28L-iwdujoO2BHBCMESV2sYeUc3b821NBD6BOX/exec",   // Apps Script Web app URL. Empty = preview mode.
+ ENDPOINT:"https://script.google.com/macros/s/AKfycbz-6pvUsZFnO-UBYjJiyUKsH-Em-M5T3urqxbnNR9tjJUghpKHrnHG5FuvtMHh-iwmL/exec",   // Apps Script Web app URL. Empty = preview mode.
  CONTACT:"yewow4@gmail.com",   // shown on the consent page
- COMPLETION_URL:"https://surveyswap.io/sr/JWR0-AZ83-UTPI",    // optional: a "return to the platform" link (e.g. a Prolific completion URL)
- COMPLETION_CODE:"JWR0-AZ83-UTPI"    // optional fixed code. If empty, each person gets their own code (see below).
+ COMPLETION_URL:"",    // optional: a "return to the platform" link (e.g. a Prolific completion URL)
+ COMPLETION_CODE:""    // optional fixed code. If empty, each person gets their own code (see below).
 };
 /* ===========================================================================
    PROFILE TEXT. A = plain wording. B = coached (A revised by hand after AI
@@ -117,16 +117,28 @@ function send(obj){
  })();
  pending.push(p);return p;
 }
+function jsonp(url,ms){
+ return new Promise((resolve,reject)=>{
+  const cb="__asg"+Math.random().toString(36).slice(2);
+  const s=document.createElement("script");
+  const done=()=>{clearTimeout(t);delete window[cb];s.remove()};
+  const t=setTimeout(()=>{done();reject(new Error("timeout"))},ms);
+  window[cb]=d=>{done();resolve(d)};
+  s.onerror=()=>{done();reject(new Error("load"))};
+  s.src=url+(url.includes("?")?"&":"?")+"callback="+cb;
+  document.head.appendChild(s);
+ });
+}
 async function assign(){
  const local=()=>({group:rnd([1,2,3]),label:rnd(LABELS),dprof:rnd(NAMES),source:"local"});
  if(PREVIEW)return local();
  try{
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);
-  const r=await fetch(CONFIG.ENDPOINT+"?action=assign&sid="+encodeURIComponent(sid),{signal:c.signal});
-  clearTimeout(t);const j=await r.json();
+  const j=await jsonp(CONFIG.ENDPOINT+"?action=assign&sid="+encodeURIComponent(sid),8000);
   if([1,2,3].includes(Number(j.group))&&LABELS.includes(j.label)&&NAMES.includes(j.dprof))return {group:Number(j.group),label:j.label,dprof:j.dprof,source:"server"};
  }catch(e){}
- return local();
+ const l=local();
+ send({type:"assignment_local",group:l.group,label:l.label,dprof:l.dprof});   // keeps the tally honest
+ return l;
 }
 function show(html,step){
  const pct=step?Math.round(step/7*100):0;
@@ -146,7 +158,7 @@ function profileHTML(name,ver,label,kicker){
 /* ---------- screens ---------- */
 function consent(){
  show(`<h1>Dating Profile Writing Study</h1><p class="muted">An independent student research project. It is not run by or connected to any dating app.</p>
- <div class="card"><p><b>What you will do:</b> read three made-up dating profiles (text only, no photos), rate each one, then answer a few short questions. It takes about 3 to 5 minutes.</p>
+ <div class="card"><p><b>What you will do:</b> read three made-up dating profiles (text only, no photos), rate each one, then answer a few short questions. It takes about 8 to 10 minutes.</p>
  <p><b>Privacy:</b> the study is anonymous. We do not ask for your name, email or any account. Please do not type anything that identifies you.</p>
  <p><b>Your choice:</b> taking part is voluntary. You can stop at any time by closing the page. Answers are used only for this research, and only overall results will be shared.</p>
  <p><b>Questions:</b> ${esc(CONFIG.CONTACT)}</p></div>
