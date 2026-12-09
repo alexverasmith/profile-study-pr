@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dating Profile Writing Study</title>
 <meta name="claude:search" content="A short anonymous research survey about how dating profile writing feels. A participant reads three made-up text-only profiles, rates how real each one feels, sees one again with a label about AI, and answers a few closing questions. Takes about 8 to 10 minutes. Also called a profile rating study or UX research survey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--muted:#6b7280;--accent:#2f6f6b;--accent-ink:#fff;--line:#e5e1da;--soft:#eef4f3}
-@media (prefers-color-scheme:dark){:root{--bg:#17191c;--card:#202327;--ink:#eceff1;--muted:#9aa3ab;--accent:#6cc1b9;--accent-ink:#0f1a19;--line:#33383d;--soft:#1d2a29}}
+:root{color-scheme:light;--bg:#f3f1ec;--card:#fff;--ink:#1d2321;--muted:#667068;--accent:#2f6f6b;--accent-ink:#fff;--line:#e7e3dc;--soft:#e4efec}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:480px;margin:0 auto;padding:20px 16px 64px}
 h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,7 +24,20 @@ h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px}h2{font-size:1.15rem;margin:0
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .plabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .answer{font-size:1.25rem;line-height:1.4;margin:0}
-.banner{background:var(--soft);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;text-align:center;font-weight:600;margin-bottom:12px}
+.phero{background:linear-gradient(160deg,#e6f0ee 0%,#faf9f6 72%);border:1px solid var(--line);border-radius:24px;padding:18px 20px 24px;margin-bottom:20px}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:8px}
+.pk{font-size:.74rem;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.pill{font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:7px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pname{font-size:2.5rem;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0 0 6px}
+.psub{color:var(--muted);margin:0;font-size:1.05rem}
+.psec h2{font-size:1.2rem;font-weight:800;margin:6px 0 2px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(20,30,28,.04),0 10px 26px rgba(20,30,28,.05)}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
+.pcard .plabel{margin:0;font-weight:800;letter-spacing:.11em}
+.pcard .answer{font-size:1.3rem;font-weight:500;line-height:1.4}
+.banner{background:var(--soft);border:1px solid var(--accent);border-radius:999px;padding:8px 14px;text-align:center;font-weight:700;margin-bottom:12px;font-size:.92rem}
 button,select,input,textarea{font:inherit;color:inherit}
 .btn{display:block;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;padding:12px 16px;margin-top:16px;text-align:center;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -122,12 +136,13 @@ function show(html,step){
 function scale(q,text,lo,hi){
  return `<div class="q"><p id="l-${q}">${esc(text)}</p><div class="scale" role="radiogroup" aria-labelledby="l-${q}">${[1,2,3,4,5,6,7].map(n=>`<button type="button" role="radio" aria-checked="false" data-q="${q}" data-v="${n}">${n}</button>`).join("")}</div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div></div>`;
 }
-function profileHTML(name,ver,label){
+function profileHTML(name,ver,label,kicker){
  const p=PROFILES[name],t=p.v[ver];
- return (label?`<div class="banner">${esc(label)}</div>`:"")+`<h1>${esc(name)}, ${p.age}</h1><p class="muted small">Made-up profile</p>`+
-  p.prompts.map((pr,i)=>`<div class="card"><p class="plabel">${esc(pr)}</p><p class="answer">${esc(t[i])}</p></div>`).join("");
+ return (label?`<div class="banner">${esc(label)}</div>`:"")+
+ `<section class="phero"><div class="ptop"><span class="pk">${esc(kicker)}</span><span class="pill">3 prompts</span></div><h1 class="pname">${esc(name)}, ${p.age}</h1><p class="psub">Made-up profile</p></section>`+
+ `<section class="psec"><h2>A little more about me</h2><p class="muted small" style="margin:0 0 4px">In their own words</p>`+
+ p.prompts.map((pr,i)=>`<div class="pcard"><div class="phead"><span class="num">${i+1}</span><p class="plabel">${esc(pr)}</p></div><p class="answer">${esc(t[i])}</p></div>`).join("")+`</section>`;
 }
-
 /* ---------- screens ---------- */
 function consent(){
  show(`<h1>Dating Profile Writing Study</h1><p class="muted">An independent student research project. It is not run by or connected to any dating app.</p>
@@ -155,12 +170,12 @@ function about(){
  <label class="f" for="age">Age range</label><select id="age">${opt(["18-20","21-24","25-29","30 or older","Prefer not to say"])}</select>
  <label class="f" for="gen">Gender (optional)</label><select id="gen">${opt(["Woman","Man","Non-binary","Another description","Prefer not to say"])}</select>
  <label class="f" for="int">Who you would be open to dating (optional)</label><select id="int">${opt(["Men","Women","Men and women","Anyone","Prefer not to say"])}</select>
- <label class="f" for="app">Have you used a dating app?</label><select id="app">${opt(["I use one now","I have used one in the past","Never"])}</select>
+ <label class="f" for="dapp">Have you used a dating app?</label><select id="dapp">${opt(["I use one now","I have used one in the past","Never"])}</select>
  <button class="btn" id="next" disabled>Continue</button>`,1);
- const chk=()=>{document.getElementById("next").disabled=!(document.getElementById("age").value&&document.getElementById("app").value)};
- ["age","app"].forEach(i=>document.getElementById(i).onchange=chk);
+ const chk=()=>{document.getElementById("next").disabled=!(document.getElementById("age").value&&document.getElementById("dapp").value)};
+ ["age","dapp"].forEach(i=>document.getElementById(i).onchange=chk);
  document.getElementById("next").onclick=()=>{
-  D={age:document.getElementById("age").value,gender:document.getElementById("gen").value,interest:document.getElementById("int").value,appUse:document.getElementById("app").value};
+  D={age:document.getElementById("age").value,gender:document.getElementById("gen").value,interest:document.getElementById("int").value,appUse:document.getElementById("dapp").value};
   send({type:"demo",...D});howTo();
  };
 }
@@ -172,7 +187,7 @@ function howTo(){
 }
 function showProfile(){
  const [name,ver]=ROT[A.group][idx];t0=Date.now();
- show(`<p class="progress">Profile ${idx+1} of 3</p>${profileHTML(name,ver)}<button class="btn" id="rate">Rate this profile</button>`,3);
+ show(`${profileHTML(name,ver,"","Profile "+(idx+1)+" of 3")}<button class="btn" id="rate">Rate this profile</button>`,3);
  document.getElementById("rate").onclick=rate1;
 }
 function rate1(){
@@ -204,7 +219,7 @@ function disclosure(){
  cur={};
  const q=ROT[A.group].find(x=>x[0]===A.dprof)||ROT[A.group][0];
  A.dprof=q[0];A.dver=q[1];
- show(`<h1>One more look</h1><p class="muted">Here is one of the profiles again.</p>${profileHTML(q[0],q[1],A.label)}
+ show(`<h1>One more look</h1><p class="muted">Here is one of the profiles again.</p>${profileHTML(q[0],q[1],A.label,"Second look")}
  ${scale("q3b","I would want to message them.","Not at all","Definitely")}
  <div class="q"><p><label for="chg">Did the label change anything for you? What? (optional)</label></p><textarea id="chg" maxlength="1000"></textarea></div>
  <button class="btn" id="next" disabled>Continue</button>`,5);
