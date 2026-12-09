@@ -64,10 +64,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem}
 "use strict";
 /* =====================  SETTINGS: edit these four lines  ===================== */
 const CONFIG={
- ENDPOINT:"https://script.google.com/macros/s/AKfycbxM1o8NLJnu_cb-zUFUullJPZT_Rw9ezwrnlxHFq93sRgNBQK9GlaxqW_OjG9SRzxho/exec",          // your Google Apps Script Web app URL (ends in /exec). Leave empty for preview mode.
+ ENDPOINT:"https://script.google.com/macros/s/AKfycbxM1o8NLJnu_cb-zUFUullJPZT_Rw9ezwrnlxHFq93sRgNBQK9GlaxqW_OjG9SRzxho/exec",   // Apps Script Web app URL. Empty = preview mode.
  CONTACT:"yewow4@gmail.com",   // shown on the consent page
  COMPLETION_URL:"",    // optional: a "return to the platform" link (e.g. a Prolific completion URL)
- COMPLETION_CODE:""    // optional: a code shown on the last page
+ COMPLETION_CODE:""    // optional fixed code. If empty, each person gets their own code (see below).
 };
 /* ===========================================================================
    PROFILE TEXT. A = plain wording. B = coached (A revised by hand after AI
@@ -247,7 +247,8 @@ function closing(){
  };
 }
 function thanks(){
- const code=CONFIG.COMPLETION_CODE?`<p>Your completion code: <b>${esc(CONFIG.COMPLETION_CODE)}</b></p>`:"";
+ const c=CONFIG.COMPLETION_CODE||("PW-"+sid.replace(/[^0-9a-z]/gi,"").slice(0,6).toUpperCase());
+ const code=`<p>Your completion code: <b>${esc(c)}</b></p><p class="muted small">Keep this code. It is only shown after you finish.</p>`;
  const link=CONFIG.COMPLETION_URL&&/^https:\/\//.test(CONFIG.COMPLETION_URL)?`<a class="btn" href="${esc(CONFIG.COMPLETION_URL)}" rel="noopener">Return to the platform</a>`:"";
  show(`<h1>Thank you</h1><div class="card"><p>You helped with a student research project. Here is what was going on:</p>
  <p>All three profiles were made up. Some had wording that was written plainly, some were coached by AI feedback, and some were written by AI. The label you saw in the second-to-last step was assigned at random, and the wording underneath was exactly the same either way.</p>
