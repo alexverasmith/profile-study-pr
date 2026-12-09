@@ -75,18 +75,18 @@ const CONFIG={
    real AI output before you publish.
    =========================================================================== */
 const PROFILES={
- Sam:{age:23,prompts:["Typical Sunday","I'm weirdly attracted to","Dating me is like"],v:{
-  A:["Beach in the morning, groceries, then cooking too much food.","People who are good with animals.","A good time, but I'm bad at parallel parking."],
-  B:["Early beach walk hunting for sea glass, a market run, then cooking way too much arroz con pollo for one person.","People who talk to dogs like coworkers. Bonus points if they say good morning to a pigeon.","Parallel parking. It takes a few tries and a lot of commentary, and I'll still be proud when it works."],
-  C:["My ideal Sunday starts with a sunrise beach walk, followed by a visit to the farmers market and an afternoon of cooking something delicious to share with friends.","I'm weirdly attracted to people who are kind to animals and have a genuine passion for the natural world.","Dating me is like exploring a coral reef: full of surprises, color and hidden depth, and best enjoyed with curiosity."]}},
- Jordan:{age:21,prompts:["The way to win me over","My most useless skill","Biggest risk I've taken"],v:{
-  A:["Be funny and bring snacks.","I can fold a fitted sheet.","Karaoke in front of my soccer team."],
-  B:["Be funny, and show up with the good plantain chips, not the sad ones.","I can fold a fitted sheet perfectly, and I'll do it for you for free, once.","Singing \"Total Eclipse of the Heart\" at karaoke in front of my whole soccer team, with zero warm-up."],
-  C:["The way to win me over is with a great sense of humor, genuine kindness and a shared love of good food.","I can fold a fitted sheet flawlessly, a rare talent that shows my commitment to detail and organization.","The biggest risk I've taken was stepping out of my comfort zone at karaoke night, which taught me the value of embracing vulnerability."]}},
- Riley:{age:25,prompts:["Green flags I look for","I go crazy for","My simple pleasures"],v:{
-  A:["Someone who's easy to talk to and kind to waiters.","Thrift stores and board games.","Fixing bikes."],
-  B:["Someone kind to the waiter who also doesn't mind when I stop mid-ride to look at a weird mural.","Thrift store finds under five dollars and winning at Catan, usually in that order.","The click of a freshly tuned chain, then the first ride on it."],
-  C:["Green flags I look for include kindness, strong communication and respect for everyone, especially people in the service industry.","I go crazy for hunting hidden treasures in thrift stores and the friendly competition of a good board game night.","One of my simple pleasures is the satisfaction of fixing something with my own hands and seeing it work perfectly."]}}
+ Sam:{age:23,prompts:["Typical Sunday", "I'm weirdly attracted to", "Dating me is like"],v:{
+  A:["Surf in the morning, groceries, then I end up cooking way too much food.", "People who are good with animals.", "A good time, but I'm bad at parallel parking."],
+  B:["Surfing, grocery shopping, and cooking far too much food for one person. You’re welcome to help me eat it", "People who are genuinely good with animals. I’m also easily won over by anyone who can make me laugh.", "Mostly beach days, home-cooked food, and mildly concerning parking."],
+  C:["Surfing or at the beach, then cooking way too much food for one person", "People who are good at parallel parking", "Having a beach day planned, even when we’re just running errands"]}},
+ Jordan:{age:21,prompts:["The way to win me over", "My most useless skill", "Biggest risk I've taken"],v:{
+  A:["Be funny tbh, and bring snacks. Im sort of like a pet, I love snacks.", "I can fold a fitted sheet. Thoughts?", "Doing standup in front of a group of random strangers at a bar."],
+  B:["Be funny and bring good snacks. I take snack choices pretty seriously.", "I can fold a fitted sheet. It hasn’t really come in handy yet.", "Doing stand-up in front of a bar full of strangers."],
+  C:["Bring good snacks and suggest a late-night adventure", "Folding a fitted sheet perfectly", "Letting someone else choose the snacks"]}},
+ Riley:{age:25,prompts:["Green flags I look for", "I go crazy for", "I’m really good at"],v:{
+  A:["Goes to the gym, nice to the waiter, and generally a good person. Im not really asking for much, but I do NOT want a homebody.", "Thrifting and board games, or buying too many books at B&N.", "- working on bikes and riding them\n- talking with almost anyone (uber drivers, gas station attendants, your mom)\n- making salads with no lettuce"],
+  B:["Someone who’s active, kind to service workers, and has a life outside the house.", "Thrifting, board games, and buying more books than I can realistically read.", "Fixing bikes, talking to almost anyone, and making salads with no lettuce."],
+  C:["Someone who’s curious, kind, and down to make an afternoon out of wandering around", "A great thrift find, a good mural, or a game I can’t stop thinking about", "Fixing bikes and finding the best things at the thrift store"]}}
 };
 const ROT={1:[["Sam","A"],["Jordan","B"],["Riley","C"]],2:[["Jordan","C"],["Riley","A"],["Sam","B"]],3:[["Riley","B"],["Sam","C"],["Jordan","A"]]};
 const LABELS=["Written without AI","Wording coached by AI"];
